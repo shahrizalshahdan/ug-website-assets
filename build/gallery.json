@@ -1,0 +1,182 @@
+[
+  {
+    "id": "neptronic-tt380-actuator-electronic-board",
+    "filename": "neptronic-tt380-actuator-electronic-board.webp",
+    "source_filename": "564796.jpg",
+    "category": "Electronic Repair",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "Neptronic TT380 Actuator Electronics",
+      "alt": "Neptronic TT380 actuator with exposed electronic control board and shaft coupling.",
+      "caption": "Actuator electronics and control board inspection."
+    },
+    "ms": {
+      "title": "Elektronik Actuator Neptronic TT380",
+      "alt": "Actuator Neptronic TT380 dengan PCB kawalan dan shaft coupling.",
+      "caption": "Pemeriksaan elektronik actuator dan PCB kawalan."
+    }
+  },
+  {
+    "id": "neptronic-tt380-actuator-pcb-capacitor-bank",
+    "filename": "neptronic-tt380-actuator-pcb-capacitor-bank.webp",
+    "source_filename": "564795.jpg",
+    "category": "Electronic Repair",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "Neptronic TT380 PCB Inspection",
+      "alt": "Neptronic TT380 control PCB showing electrolytic capacitor bank and electronic components.",
+      "caption": "Component-level inspection of an actuator control PCB."
+    },
+    "ms": {
+      "title": "Pemeriksaan PCB Neptronic TT380",
+      "alt": "PCB kawalan Neptronic TT380 dengan bank kapasitor elektrolitik.",
+      "caption": "Pemeriksaan PCB kawalan actuator pada peringkat komponen."
+    }
+  },
+  {
+    "id": "steyr-marine-diesel-engine",
+    "filename": "steyr-marine-diesel-engine.webp",
+    "source_filename": "562289.jpg",
+    "category": "Marine Engineering",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "STEYR Marine Diesel Engine",
+      "alt": "STEYR marine diesel engine installed inside a boat engine compartment.",
+      "caption": "Marine diesel engine inspection and diagnostic service."
+    },
+    "ms": {
+      "title": "Enjin Diesel Marin STEYR",
+      "alt": "Enjin diesel marin STEYR di dalam ruang enjin bot.",
+      "caption": "Pemeriksaan dan diagnostik enjin diesel marin."
+    }
+  },
+  {
+    "id": "engine-ecu-connector-inspection",
+    "filename": "engine-ecu-connector-inspection.webp",
+    "source_filename": "558696.jpg",
+    "category": "Electronic Repair",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "Engine ECU Connector Inspection",
+      "alt": "Engine electronic control unit with exposed multi-pin electrical connector.",
+      "caption": "Engine ECU connector and electronic module inspection."
+    },
+    "ms": {
+      "title": "Pemeriksaan Connector ECU Enjin",
+      "alt": "ECU enjin dengan connector elektrik multi-pin.",
+      "caption": "Pemeriksaan connector ECU dan modul elektronik enjin."
+    }
+  },
+  {
+    "id": "steyr-marine-engine-valvetrain-timing-belt",
+    "filename": "steyr-marine-engine-valvetrain-timing-belt.webp",
+    "source_filename": "562164.jpg",
+    "category": "Marine Engineering",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "STEYR Engine Valvetrain and Timing System",
+      "alt": "Marine diesel engine with exposed valvetrain and timing belt assembly.",
+      "caption": "Inspection of marine engine valvetrain and timing components."
+    },
+    "ms": {
+      "title": "Sistem Valvetrain dan Timing Enjin STEYR",
+      "alt": "Enjin diesel marin dengan valvetrain dan timing belt terdedah.",
+      "caption": "Pemeriksaan komponen valvetrain dan timing enjin marin."
+    }
+  },
+  {
+    "id": "port-crane-industrial-control-cabinet",
+    "filename": "port-crane-industrial-control-cabinet.webp",
+    "source_filename": "560277.jpg",
+    "category": "Industrial Automation",
+    "width": 710,
+    "height": 1536,
+    "en": {
+      "title": "Port Crane Control Equipment",
+      "alt": "Blue industrial control cabinet installed on port crane equipment.",
+      "caption": "Port crane electrical and automation equipment inspection."
+    },
+    "ms": {
+      "title": "Peralatan Kawalan Kren Pelabuhan",
+      "alt": "Kabinet kawalan industri berwarna biru pada kren pelabuhan.",
+      "caption": "Pemeriksaan peralatan elektrik dan automasi kren pelabuhan."
+    }
+  },
+  {
+    "id": "siemens-industrial-drive-control-panel",
+    "filename": "siemens-industrial-drive-control-panel.webp",
+    "source_filename": "560275.jpg",
+    "category": "Industrial Automation",
+    "width": 710,
+    "height": 1536,
+    "en": {
+      "title": "Siemens Industrial Drive System",
+      "alt": "Industrial electrical panel containing a Siemens drive, circuit breakers and control equipment.",
+      "caption": "Industrial drive and electrical control panel inspection."
+    },
+    "ms": {
+      "title": "Sistem Industrial Drive Siemens",
+      "alt": "Panel elektrik industri dengan Siemens drive, circuit breaker dan peralatan kawalan.",
+      "caption": "Pemeriksaan industrial drive dan panel kawalan elektrik."
+    }
+  },
+  {
+    "id": "siemens-plc-industrial-automation-panel",
+    "filename": "siemens-plc-industrial-automation-panel.webp",
+    "source_filename": "560276.jpg",
+    "category": "Industrial Automation",
+    "width": 709,
+    "height": 1536,
+    "en": {
+      "title": "Siemens PLC Automation Panel",
+      "alt": "Siemens PLC modules and control wiring inside an industrial automation cabinet.",
+      "caption": "Industrial PLC and automation control system inspection."
+    },
+    "ms": {
+      "title": "Panel Automasi PLC Siemens",
+      "alt": "Modul PLC Siemens dan pendawaian kawalan dalam kabinet automasi.",
+      "caption": "Pemeriksaan PLC dan sistem kawalan automasi industri."
+    }
+  },
+  {
+    "id": "engine-speed-relay-control-module",
+    "filename": "engine-speed-relay-control-module.webp",
+    "source_filename": "535495.jpg",
+    "category": "Electrical & Instrumentation",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "Speed Relay Control Module",
+      "alt": "Speed relay with adjustable settings and wired terminal connections inside a control panel.",
+      "caption": "Speed monitoring relay and control circuit inspection."
+    },
+    "ms": {
+      "title": "Modul Kawalan Speed Relay",
+      "alt": "Speed relay dengan pelarasan tetapan dan sambungan terminal dalam panel kawalan.",
+      "caption": "Pemeriksaan speed relay dan litar kawalan."
+    }
+  },
+  {
+    "id": "mitsubishi-melsec-fx3ga-60mt-plc",
+    "filename": "mitsubishi-melsec-fx3ga-60mt-plc.webp",
+    "source_filename": "556325.jpg",
+    "category": "Industrial Automation",
+    "width": 1536,
+    "height": 1150,
+    "en": {
+      "title": "Mitsubishi MELSEC FX3GA-60MT PLC",
+      "alt": "Mitsubishi Electric MELSEC FX3GA-60MT PLC with connected field wiring.",
+      "caption": "Mitsubishi PLC and industrial control wiring inspection."
+    },
+    "ms": {
+      "title": "PLC Mitsubishi MELSEC FX3GA-60MT",
+      "alt": "PLC Mitsubishi Electric MELSEC FX3GA-60MT dengan pendawaian field.",
+      "caption": "Pemeriksaan PLC Mitsubishi dan pendawaian kawalan industri."
+    }
+  }
+]

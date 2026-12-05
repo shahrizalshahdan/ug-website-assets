@@ -51,3 +51,7 @@ The website build (`gallery.mjs` in ug-website) downloads these files at a pinne
 | img/gallery/steyr-marine-engine-valvetrain-timing-belt-480w.webp | 7aa9fd7ccc35890cb36f5e83e6f961a2da9db021 |
 | img/gallery/steyr-marine-engine-valvetrain-timing-belt-960w.webp | 9ca96cdf1e40bb72dbdc08898e5ed154980849fe |
 | img/gallery/steyr-marine-engine-valvetrain-timing-belt.webp | 0e13b3e03cfb354cd3c6ec77247f904f3f0c353f |
+
+## Gallery build step
+
+`build/gallery.mjs` and `build/gallery.json` are the source of the website's `/gallery` page (post-build step). The website's `gallery-loader.mjs` downloads them from a pinned commit, checks their SHA-1 and runs `gallery.mjs`. To change captions or add photos: edit here, commit, then update the commit and SHA-1 values in the website's `gallery-loader.mjs` (and the image list in `build/gallery.mjs`).
