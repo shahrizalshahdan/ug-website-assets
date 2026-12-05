@@ -178,5 +178,185 @@
       "alt": "PLC Mitsubishi Electric MELSEC FX3GA-60MT dengan pendawaian field.",
       "caption": "Pemeriksaan PLC Mitsubishi dan pendawaian kawalan industri."
     }
+  },
+  {
+    "id": "diesel-engine-fuel-injection-governor",
+    "filename": "diesel-engine-fuel-injection-governor.webp",
+    "source_filename": "535373.jpg",
+    "category": "Marine Engineering",
+    "width": 1536,
+    "height": 1152,
+    "en": {
+      "title": "Diesel Engine Fuel Injection and Governor",
+      "alt": "Inline fuel injection pump with fuel lines and external actuator.",
+      "caption": "Fuel injection and engine speed control system inspection."
+    },
+    "ms": {
+      "title": "Sistem Fuel Injection dan Governor Enjin Diesel",
+      "alt": "Pam fuel injection sebaris dengan paip bahan api dan actuator luaran.",
+      "caption": "Pemeriksaan sistem fuel injection dan kawalan kelajuan enjin."
+    }
+  },
+  {
+    "id": "automotive-ecu-repair-practical-training",
+    "filename": "automotive-ecu-repair-practical-training.webp",
+    "source_filename": "528275.jpg",
+    "category": "Technical Training",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "Hands-on Automotive ECU Repair Training",
+      "alt": "Participants testing ECU circuit boards at electronics training benches.",
+      "caption": "Practical automotive electronics training focused on ECU testing and component-level diagnostics."
+    },
+    "ms": {
+      "title": "Latihan Praktikal Repair ECU Automotif",
+      "alt": "Peserta menguji PCB ECU di meja latihan elektronik.",
+      "caption": "Latihan elektronik automotif dengan fokus pada pengujian ECU dan diagnostik komponen."
+    }
+  },
+  {
+    "id": "man-alphatronic-2000-marine-propulsion-control",
+    "filename": "man-alphatronic-2000-marine-propulsion-control.webp",
+    "source_filename": "514082.jpg",
+    "category": "Marine Engineering",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "MAN Main Engine and Alphatronic 2000 Propulsion Control",
+      "alt": "Marine engine control console with MAN display and Alphatronic 2000 panel.",
+      "caption": "Marine propulsion control and engine monitoring system inspection."
+    },
+    "ms": {
+      "title": "Kawalan Propulsion MAN dan Alphatronic 2000",
+      "alt": "Konsol kawalan enjin marin dengan paparan MAN dan panel Alphatronic 2000.",
+      "caption": "Pemeriksaan sistem kawalan propulsion dan pemantauan enjin marin."
+    }
+  },
+  {
+    "id": "electronic-pcb-functional-bench-testing",
+    "filename": "electronic-pcb-functional-bench-testing.webp",
+    "source_filename": "487384.jpg",
+    "category": "Electronic Repair",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "Electronic PCB Functional Bench Testing",
+      "alt": "Circuit board connected to an illuminated test assembly on an electronics workbench.",
+      "caption": "Workshop bench testing of electronic control circuits and connected outputs."
+    },
+    "ms": {
+      "title": "Functional Bench Test PCB Elektronik",
+      "alt": "PCB disambungkan kepada peralatan ujian bercahaya di meja elektronik.",
+      "caption": "Pengujian litar kawalan elektronik dan output di workshop."
+    }
+  },
+  {
+    "id": "omicron-electrical-analyzer-testing",
+    "filename": "omicron-electrical-analyzer-testing.webp",
+    "source_filename": "483948.jpg",
+    "category": "Electrical & Instrumentation",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "OMICRON Electrical Analyzer Testing",
+      "alt": "UG technician operating an OMICRON electrical test instrument.",
+      "caption": "Electrical diagnostic testing using specialized measurement equipment."
+    },
+    "ms": {
+      "title": "Pengujian Elektrik Menggunakan OMICRON",
+      "alt": "Juruteknik UG mengendalikan alat ujian elektrik OMICRON.",
+      "caption": "Pengujian diagnostik elektrik menggunakan peralatan pengukuran khusus."
+    }
+  },
+  {
+    "id": "alfons-haar-fuel-system-pressure-instrumentation",
+    "filename": "alfons-haar-fuel-system-pressure-instrumentation.webp",
+    "source_filename": "471691.jpg",
+    "category": "Electrical & Instrumentation",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "Alfons Haar Fuel System Pressure Instrumentation",
+      "alt": "Alfons Haar panel with differential pressure indicators and fuel system schematic.",
+      "caption": "Inspection of fuel system pressure monitoring and instrumentation."
+    },
+    "ms": {
+      "title": "Instrumentasi Tekanan Sistem Bahan Api Alfons Haar",
+      "alt": "Panel Alfons Haar dengan indikator differential pressure dan skematik bahan api.",
+      "caption": "Pemeriksaan pemantauan tekanan dan instrumentasi sistem bahan api."
+    }
+  },
+  {
+    "id": "ecu-electronic-module-workshop-diagnostics",
+    "filename": "ecu-electronic-module-workshop-diagnostics.webp",
+    "source_filename": "466100.jpg",
+    "category": "Electronic Repair",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "ECU and Electronic Module Workshop Diagnostics",
+      "alt": "Technician handling an electronic module at a diagnostic and soldering workbench.",
+      "caption": "Workshop inspection and diagnostics of electronic control modules."
+    },
+    "ms": {
+      "title": "Diagnostik ECU dan Modul Elektronik",
+      "alt": "Juruteknik memeriksa modul elektronik di meja diagnostik dan soldering.",
+      "caption": "Pemeriksaan dan diagnostik modul kawalan elektronik di workshop."
+    }
+  },
+  {
+    "id": "converteam-advanced-micro-controller-automation-panel",
+    "filename": "converteam-advanced-micro-controller-automation-panel.webp",
+    "source_filename": "456313.jpg",
+    "category": "Industrial Automation",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "Converteam Advanced Micro Controller Panel",
+      "alt": "Control cabinet with Converteam Advanced Micro Controller, I/O modules and test instrument.",
+      "caption": "Automation control cabinet and signal measurement inspection."
+    },
+    "ms": {
+      "title": "Panel Converteam Advanced Micro Controller",
+      "alt": "Kabinet kawalan dengan Converteam Advanced Micro Controller, modul I/O dan alat ujian.",
+      "caption": "Pemeriksaan kabinet automation dan pengukuran signal."
+    }
+  },
+  {
+    "id": "electronic-control-pcb-component-inspection",
+    "filename": "electronic-control-pcb-component-inspection.webp",
+    "source_filename": "450927.jpg",
+    "category": "Electronic Repair",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "Electronic Control PCB Component Inspection",
+      "alt": "Exposed control PCB with microcontroller, connectors and power components.",
+      "caption": "Component-level inspection of an electronic control board."
+    },
+    "ms": {
+      "title": "Pemeriksaan Komponen PCB Kawalan",
+      "alt": "PCB kawalan dengan microcontroller, connector dan komponen kuasa.",
+      "caption": "Pemeriksaan PCB kawalan elektronik pada peringkat komponen."
+    }
+  },
+  {
+    "id": "electronic-display-hmi-bench-inspection",
+    "filename": "electronic-display-hmi-bench-inspection.webp",
+    "source_filename": "450936.jpg",
+    "category": "Electronic Repair",
+    "width": 1152,
+    "height": 1536,
+    "en": {
+      "title": "Electronic Display and HMI Bench Inspection",
+      "alt": "Electronic display panel placed on a repair workbench.",
+      "caption": "Workshop inspection of electronic display and operator interface hardware."
+    },
+    "ms": {
+      "title": "Pemeriksaan Display Elektronik dan HMI",
+      "alt": "Panel display elektronik di atas meja repair.",
+      "caption": "Pemeriksaan perkakasan display elektronik dan operator interface."
+    }
   }
 ]

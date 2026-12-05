@@ -18,7 +18,7 @@ The website build (`fetch-assets.mjs` in ug-website) downloads these files at bu
 
 ## Project photo gallery
 
-`img/gallery/*.webp` — **real photographs** supplied by Umaira Group for the `/gallery` page (batch 01: 10 photos, batch 02: +10 = 20) (WebP, no EXIF/GPS metadata). Originals keep their descriptive filenames; `-480w` / `-960w` files are resized copies for responsive `srcset`. Captions and alt text live in `gallery/gallery.json` in the website build.
+`img/gallery/*.webp` — **real photographs** supplied by Umaira Group for the `/gallery` page (batch 01: 10 photos, batch 02: +10 = 20; 5 categories incl. Technical Training) (WebP, no EXIF/GPS metadata). Originals keep their descriptive filenames; `-480w` / `-960w` files are resized copies for responsive `srcset`. Captions and alt text live in `gallery/gallery.json` in the website build.
 
 The website build (`gallery.mjs` in ug-website) downloads these files at a pinned commit and checks each SHA-1:
 

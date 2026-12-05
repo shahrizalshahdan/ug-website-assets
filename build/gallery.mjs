@@ -13,17 +13,31 @@ const DIST = path.resolve('dist');
 const SITE = 'https://www.umairagroup.com';
 const IMG_URL = '/img/gallery/';
 const SRC_IMG = path.resolve('gallery/img');
-const items = JSON.parse(fs.readFileSync('gallery/gallery.json', 'utf8'));
+// merge by id / filename: the first entry wins, later duplicates are skipped
+const items = [];
+{
+  const seen = new Set();
+  for (const it of JSON.parse(fs.readFileSync('gallery/gallery.json', 'utf8'))) {
+    if (seen.has(it.id) || seen.has(it.filename)) { console.warn(`gallery: duplicate skipped: ${it.id}`); continue; }
+    seen.add(it.id); seen.add(it.filename); items.push(it);
+  }
+}
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const t = (en, bm) => (en === bm ? esc(en) : `<span class="en">${esc(en)}</span><span class="bm" lang="ms">${esc(bm)}</span>`);
 
-// Category labels (EN, BM), order follows the site's division order
+// Category labels (EN, BM) and the related service page; order follows the site's division order
 const CATS = [
-  { key: 'Marine Engineering', slug: 'marine-engineering', bm: 'Kejuruteraan Marin' },
-  { key: 'Industrial Automation', slug: 'industrial-automation', bm: 'Automasi Industri' },
-  { key: 'Electrical & Instrumentation', slug: 'electrical-instrumentation', bm: 'Elektrik & Instrumentasi' },
-  { key: 'Electronic Repair', slug: 'electronic-repair', bm: 'Pembaikan Elektronik' },
+  { key: 'Marine Engineering', slug: 'marine-engineering', bm: 'Kejuruteraan Marin',
+    svc: ['/services/marine-offshore', 'Marine & Offshore Engineering', 'Kejuruteraan Marin & Luar Pesisir'] },
+  { key: 'Industrial Automation', slug: 'industrial-automation', bm: 'Automasi Industri',
+    svc: ['/services/plc-automation', 'Industrial Automation & PLC Systems', 'Automasi Industri & Sistem PLC'] },
+  { key: 'Electrical & Instrumentation', slug: 'electrical-instrumentation', bm: 'Elektrik & Instrumentasi',
+    svc: ['/services/electrical-instrumentation', 'Electrical & Instrumentation services', 'Servis Elektrik & Instrumentasi'] },
+  { key: 'Electronic Repair', slug: 'electronic-repair', bm: 'Pembaikan Elektronik',
+    svc: ['/electronic-repair', 'Electronic Repair Services', 'Servis Pembaikan Elektronik'] },
+  { key: 'Technical Training', slug: 'technical-training', bm: 'Latihan Teknikal',
+    svc: ['/training', 'Technical Training & registration', 'Latihan Teknikal & pendaftaran'] },
 ];
 for (const it of items) {
   if (!CATS.find((c) => c.key === it.category)) {
@@ -36,15 +50,42 @@ for (const it of items) {
 // ---------- 1. images ----------
 // Downloaded from github.com/shahrizalshahdan/ug-website-assets (pinned commit), SHA-1 checked,
 // same pattern as fetch-assets.mjs. The build fails if any file is missing or changed.
-const COMMIT = 'c1ecc5f730cde8fa0c73de65969f968659f1a502';
+const COMMIT = '29ae0a7713869bfbd20734559b000d10153a7805';
 const BASE = `https://raw.githubusercontent.com/shahrizalshahdan/ug-website-assets/${COMMIT}/img/gallery/`;
 const FILES = {
+  "alfons-haar-fuel-system-pressure-instrumentation-480w.webp": "7f92a40328abce3d11609fac095cfa1e0bec1cb4",
+  "alfons-haar-fuel-system-pressure-instrumentation-960w.webp": "cc29463e5fafd72aebfeeb950a4235249dc43886",
+  "alfons-haar-fuel-system-pressure-instrumentation.webp": "eb0d7ad98843c5bcbc048aacf2bbab1c11d90147",
+  "automotive-ecu-repair-practical-training-480w.webp": "66cbdf0ab9bce0023d9bf30f37cf5e25c79d9be2",
+  "automotive-ecu-repair-practical-training-960w.webp": "99d78aadd4b654d8dca85f63fa6ba8ce04d6716b",
+  "automotive-ecu-repair-practical-training.webp": "73e3a38b3c7c02f96d884a1ccd21b9a7283d7621",
+  "converteam-advanced-micro-controller-automation-panel-480w.webp": "ade5d4e785ac52f58ca8cf7e42ad4933d8ca7fcc",
+  "converteam-advanced-micro-controller-automation-panel-960w.webp": "b1cdd14a39ae83ede8ed17ed54b50a825b84463c",
+  "converteam-advanced-micro-controller-automation-panel.webp": "425218327bfb326370e1935c7a6ae3a607bb9e7c",
+  "diesel-engine-fuel-injection-governor-480w.webp": "34956ecfbba15ac1eb3a928bdae84a4b650a9df1",
+  "diesel-engine-fuel-injection-governor-960w.webp": "2ac526635060b348a401506197120eafee28162b",
+  "diesel-engine-fuel-injection-governor.webp": "e1fc74e169f248af099b1ef5269e569e27f3a2ba",
+  "ecu-electronic-module-workshop-diagnostics-480w.webp": "13f587083c6ec92b938e55363d939472ac0f4389",
+  "ecu-electronic-module-workshop-diagnostics-960w.webp": "f9f796a3e5fa1443264ff57de17d416b3621ae00",
+  "ecu-electronic-module-workshop-diagnostics.webp": "9dd85535113f0af4a88f9eab4ce9f861037a4ee4",
+  "electronic-control-pcb-component-inspection-480w.webp": "127b908f177fd806d360bf7f76a4621f960f8f82",
+  "electronic-control-pcb-component-inspection-960w.webp": "503d3c99715f1e186195113b0d0d27f935bf6514",
+  "electronic-control-pcb-component-inspection.webp": "cf29ab8b4293ac992bb234ce7fae9733514590cc",
+  "electronic-display-hmi-bench-inspection-480w.webp": "477ed3a35c0b0859b0be47b718d4bbaf54128372",
+  "electronic-display-hmi-bench-inspection-960w.webp": "f2e67bdca61faf2044b7f80eeddd5dd7349f80e6",
+  "electronic-display-hmi-bench-inspection.webp": "549ada7e8a4fabeb29cefbc80de1da7a45fe3944",
+  "electronic-pcb-functional-bench-testing-480w.webp": "3dd545ce52fcc1d81bdfb789ea36a510ddbce42b",
+  "electronic-pcb-functional-bench-testing-960w.webp": "060e43243542efae21ff5edc713bd53152a4b8c7",
+  "electronic-pcb-functional-bench-testing.webp": "3311bddbcac7fc243823b6bb0ab05a44f70ebf79",
   "engine-ecu-connector-inspection-480w.webp": "ec22f98a255f700cd1d3fcc29bde295944cc8dff",
   "engine-ecu-connector-inspection-960w.webp": "a99bf07d251e5c93c0e0a7670578cfec457c63b5",
   "engine-ecu-connector-inspection.webp": "4586d5a3a571da33ce046eb7640b363c4dba5907",
   "engine-speed-relay-control-module-480w.webp": "fd95ac405f46c7bd0b42a29996ef101afb6be6cb",
   "engine-speed-relay-control-module-960w.webp": "67f584f4f663eafd5cda66845e5a810111f5d0c4",
   "engine-speed-relay-control-module.webp": "8e7bb0d250fa78b7cd87ccce81b4ea9225713bdf",
+  "man-alphatronic-2000-marine-propulsion-control-480w.webp": "25ae01e7ae2133b8617ecb7bea93c7f8b102839c",
+  "man-alphatronic-2000-marine-propulsion-control-960w.webp": "2cd19006e8bf2584054167d7e0a18bba80a99d08",
+  "man-alphatronic-2000-marine-propulsion-control.webp": "ad0d9f373c44658724e86af4d03c7159c526457c",
   "mitsubishi-melsec-fx3ga-60mt-plc-480w.webp": "486577814717d2c4f7f6253227974fe314466773",
   "mitsubishi-melsec-fx3ga-60mt-plc-960w.webp": "1c2e9d2fe3e308ce2233423f99425dfc198de255",
   "mitsubishi-melsec-fx3ga-60mt-plc.webp": "f557462f95c696d9f2e15aab8820edeabe94f97a",
@@ -54,6 +95,9 @@ const FILES = {
   "neptronic-tt380-actuator-pcb-capacitor-bank-480w.webp": "767b5f856d4b2bde3b66b3ea495526a6bb3a2e06",
   "neptronic-tt380-actuator-pcb-capacitor-bank-960w.webp": "f9b2f565213c2a2fd6b22424adb54d1d6b3299f4",
   "neptronic-tt380-actuator-pcb-capacitor-bank.webp": "ac05daf3e9a1e2a41b1183882b815d1b433ee050",
+  "omicron-electrical-analyzer-testing-480w.webp": "20344310630e96410ab3effb7b6998d7f6ae00c3",
+  "omicron-electrical-analyzer-testing-960w.webp": "87b75e9b55522ae7031b93cec4986441e70ce4c3",
+  "omicron-electrical-analyzer-testing.webp": "1793104615b89f952e85b01564fbd5bad4f1b4b5",
   "port-crane-industrial-control-cabinet-480w.webp": "fabac21e185044af3fc2668ff43d1683ab598f7c",
   "port-crane-industrial-control-cabinet.webp": "c4c68decc3aacf34b88c9f9edd894d471f6123d9",
   "siemens-industrial-drive-control-panel-480w.webp": "8a54a543d21a17c2dc881e7fff7ff26f5b2f3bde",
@@ -125,7 +169,7 @@ const tpl = pageFile('projects');
 let html = addMenuLinks(fs.readFileSync(tpl.file, 'utf8'));
 
 const TITLE = 'Photo Gallery | Umaira Group Engineering';
-const DESC = 'Photos of marine engines, industrial automation panels, PLCs, actuators and electronic control boards from Umaira Group engineering and repair service work in Malaysia.';
+const DESC = 'Photos of marine engines and propulsion controls, industrial automation panels, PLCs, electrical test equipment, electronic control boards and technical training from Umaira Group in Malaysia.';
 const URL = `${SITE}/gallery`;
 const setMeta = (h, attr, name, val) => h.replace(new RegExp(`(<meta ${attr}="${name}" content=")[^"]*(")`), `$1${esc(val)}$2`);
 html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(TITLE)}</title>`);
@@ -155,7 +199,8 @@ html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
     image: items.map((it) => ({
       '@type': 'ImageObject', contentUrl: SITE + it.url, url: `${URL}#${it.id}`,
       thumbnailUrl: SITE + it.variants[0].url, name: it.en.title, caption: it.en.caption, description: it.en.alt,
-      width: it.width, height: it.height, encodingFormat: 'image/webp',
+      width: it.width, height: it.height, encodingFormat: 'image/webp', inLanguage: 'en',
+      ...((CATS.find((c) => c.key === it.category) || {}).svc ? { about: { '@type': 'Service', name: CATS.find((c) => c.key === it.category).svc[1], url: SITE + CATS.find((c) => c.key === it.category).svc[0] } } : {}),
       ...(orgId ? { creditText: 'Umaira Group', copyrightHolder: { '@id': orgId } } : {}),
     })),
   };
@@ -183,10 +228,11 @@ const used = CATS.filter((c) => items.some((it) => it.category === c.key));
 const filters = [`<button type="button" data-cat="all" aria-pressed="true">${t('All', 'Semua')} <span class="cnt">${items.length}</span></button>`]
   .concat(used.map((c) => `<button type="button" data-cat="${c.slug}" aria-pressed="false">${t(c.key, c.bm)} <span class="cnt">${items.filter((it) => it.category === c.key).length}</span></button>`))
   .join('');
-const sections = used.map((c) => `<section class="gcat" id="${c.slug}" data-cat="${c.slug}" aria-labelledby="h-${c.slug}"><h2 id="h-${c.slug}">${t(c.key, c.bm)}</h2><div class="ggrid">${items.filter((it) => it.category === c.key).map(figure).join('')}</div></section>`).join('\n');
+const svcLink = (c) => (c.svc ? `<a class="more gsvc" href="${c.svc[0]}">${t('Related service:', 'Servis berkaitan:')} ${t(c.svc[1], c.svc[2])} →</a>` : '');
+const sections = used.map((c) => `<section class="gcat" id="${c.slug}" data-cat="${c.slug}" aria-labelledby="h-${c.slug}"><div class="ghead"><h2 id="h-${c.slug}">${t(c.key, c.bm)}</h2>${svcLink(c)}</div><div class="ggrid">${items.filter((it) => it.category === c.key).map(figure).join('')}</div></section>`).join('\n');
 
 const MAIN = `<main id="main">
-<section class="hero page-hero"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">${t('Home', 'Utama')}</a> › <span aria-current="page">${t('Photo Gallery', 'Galeri Foto')}</span></nav><div class="kicker" style="margin-top:14px">${t('Resources', 'Sumber')}</div><h1>${t('Photo Gallery', 'Galeri Foto')}</h1><p class="lead">${t('Equipment our teams work on across marine engineering, industrial automation, electrical and instrumentation, and electronic repair. Client and site names are withheld.', 'Peralatan yang dikendalikan oleh pasukan kami dalam kejuruteraan marin, automasi industri, elektrik dan instrumentasi, serta pembaikan elektronik. Nama pelanggan dan lokasi tidak didedahkan.')}</p></div></section>
+<section class="hero page-hero"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">${t('Home', 'Utama')}</a> › <span aria-current="page">${t('Photo Gallery', 'Galeri Foto')}</span></nav><div class="kicker" style="margin-top:14px">${t('Resources', 'Sumber')}</div><h1>${t('Photo Gallery', 'Galeri Foto')}</h1><p class="lead">${t('Equipment our teams work on across marine engineering, industrial automation, electrical and instrumentation, electronic repair and technical training. Client and site names are withheld.', 'Peralatan yang dikendalikan oleh pasukan kami dalam kejuruteraan marin, automasi industri, elektrik dan instrumentasi, pembaikan elektronik serta latihan teknikal. Nama pelanggan dan lokasi tidak didedahkan.')}</p></div></section>
 <section class="sec"><div class="wrap">
 <div class="gfilter" role="group" aria-label="Filter photos by category / Tapis foto mengikut kategori">${filters}</div>
 <p class="gstatus note" role="status" aria-live="polite"></p>
@@ -195,7 +241,7 @@ ${sections}
 </div></section>
 <dialog class="lb" id="lb" aria-labelledby="lb-t">
 <div class="lb-in"><div class="lb-fig"><img id="lb-img" alt="" decoding="async"></div>
-<div class="lb-bar"><div class="lb-txt"><b id="lb-t"></b><span id="lb-c"></span><small id="lb-n"></small></div>
+<div class="lb-bar"><div class="lb-txt"><b id="lb-t"></b><span id="lb-c"></span><a id="lb-s" class="lb-svc" href="/gallery"></a><small id="lb-n"></small></div>
 <div class="lb-btns"><button type="button" class="lb-prev"><span aria-hidden="true">‹</span><span class="vh">${t('Previous photo', 'Foto sebelumnya')}</span></button><button type="button" class="lb-next"><span aria-hidden="true">›</span><span class="vh">${t('Next photo', 'Foto seterusnya')}</span></button><button type="button" class="lb-close"><span aria-hidden="true">✕</span><span class="vh">${t('Close', 'Tutup')}</span></button></div></div></div>
 </dialog>
 </main>`;
@@ -210,7 +256,10 @@ const CSS = `<style>
 .gfilter .cnt{display:inline-block;margin-left:4px;font-size:12px;opacity:.75}
 .gstatus{margin:6px 0 26px;min-height:1.4em}
 .gcat{margin-bottom:44px}.gcat[hidden]{display:none}
-.gcat h2{font-size:clamp(21px,2.2vw,26px);padding-bottom:10px;border-bottom:2px solid var(--line);margin-bottom:20px}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px solid var(--line);margin-bottom:20px}
+.gcat h2{font-size:clamp(21px,2.2vw,26px);margin:0}
+.gsvc{font-size:14.5px}
+.lb-svc{color:#ffb3b8;font-weight:700;text-decoration:none;justify-self:start;padding:2px 0}.lb-svc:hover{text-decoration:underline}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;align-items:start}
 .gitem{margin:0;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
 .gl{display:block;position:relative;aspect-ratio:3/4;background:var(--navy-d);cursor:zoom-in}
@@ -247,10 +296,10 @@ btns.forEach(function(b){b.addEventListener('click',function(){filter(b.dataset.
 var hc=location.hash.slice(1);if(hc&&btns.some(function(b){return b.dataset.cat===hc}))filter(hc,false);else status();
 new MutationObserver(alts).observe(h,{attributes:true,attributeFilter:['class']});alts();
 var dlg=d.getElementById('lb');if(!dlg||typeof dlg.showModal!=='function')return;
-var img=d.getElementById('lb-img'),lt=d.getElementById('lb-t'),lc=d.getElementById('lb-c'),ln=d.getElementById('lb-n'),cur=null,last=null;
+var img=d.getElementById('lb-img'),lt=d.getElementById('lb-t'),lc=d.getElementById('lb-c'),ln=d.getElementById('lb-n'),ls=d.getElementById('lb-s'),cur=null,last=null;
 function show(a){cur=a;var t=a.querySelector('img'),f=a.parentNode.querySelector('figcaption'),v=visible(),i=v.indexOf(a);
  img.removeAttribute('src');img.width=+a.dataset.w;img.height=+a.dataset.h;img.src=a.getAttribute('href');img.alt=t.alt;
- lt.innerHTML=f.querySelector('.gt').innerHTML;lc.innerHTML=f.querySelector('.gc').innerHTML;ln.textContent=(i+1)+' / '+v.length;
+ lt.innerHTML=f.querySelector('.gt').innerHTML;lc.innerHTML=f.querySelector('.gc').innerHTML;var s=a.closest('.gcat').querySelector('.gsvc');ls.hidden=!s;if(s){ls.href=s.getAttribute('href');ls.innerHTML=s.innerHTML}ln.textContent=(i+1)+' / '+v.length;
  var one=v.length<2;dlg.querySelector('.lb-prev').hidden=one;dlg.querySelector('.lb-next').hidden=one}
 function step(k){var v=visible(),i=v.indexOf(cur);show(v[(i+k+v.length)%v.length])}
 links.forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();last=a;show(a);dlg.showModal();dlg.querySelector('.lb-close').focus()})});
