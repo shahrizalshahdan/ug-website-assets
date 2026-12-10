@@ -47,9 +47,17 @@ const ALTS = {
   '/ug-mark-white.png': 'Umaira Group (UG) logo',
 };
 
+// visible map links: search URL -> Google Business Profile
+const MAPLINKS = { 'https://www.google.com/maps/search/?api=1&query=13A+Lorong+Sejati+Sejati+Waterfront+36000+Teluk+Intan+Perak': 'https://maps.google.com/?cid=3284600189347158987' };
+
 // LocalBusiness @id -> extra properties
 const LOCAL = {
-  [`${ORIGIN}/#teluk-intan`]: { hasMap: 'https://www.google.com/maps/search/?api=1&query=13A+Lorong+Sejati+Sejati+Waterfront+36000+Teluk+Intan+Perak' },
+  // from the Google Business Profile Rizal shared (2026-12-10)
+  [`${ORIGIN}/#teluk-intan`]: {
+    hasMap: 'https://maps.google.com/?cid=3284600189347158987',
+    geo: { '@type': 'GeoCoordinates', latitude: 4.0156587, longitude: 101.0437604 },
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:30', closes: '18:00' }],
+  },
   [`${ORIGIN}/#seri-manjung`]: { hasMap: 'https://www.google.com/maps/search/?api=1&query=Fasa+1C2+32040+Seri+Manjung+Perak' },
 };
 
@@ -91,7 +99,7 @@ function walk(dir) {
 }
 
 const done = { titles: new Set(), descs: new Set() };
-let alts = 0, maps = 0;
+let alts = 0, maps = 0, mapLinks = 0;
 
 for (const file of walk(DIST)) {
   let html = fs.readFileSync(file, 'utf8');
@@ -138,10 +146,15 @@ for (const file of walk(DIST)) {
     return changed ? a + JSON.stringify(data).replace(/</g, '\\u003c') + c : all;
   });
 
+  for (const [a, b] of Object.entries(MAPLINKS)) {
+    const parts = html.split(`href="${escHtml(a)}"`);
+    if (parts.length > 1) { mapLinks += parts.length - 1; html = parts.join(`href="${escHtml(b)}"`); }
+  }
+
   fs.writeFileSync(file, html);
 }
 
 const missT = Object.keys(TITLES).filter((p) => !done.titles.has(p));
 const missD = Object.keys(DESCS).filter((p) => !done.descs.has(p));
 if (missT.length || missD.length) throw new Error(`seo: not applied — titles: ${missT.join(', ') || '-'}; descriptions: ${missD.join(', ') || '-'}`);
-console.log(`seo: ${done.titles.size} titles, ${done.descs.size} descriptions, ${alts} alt texts, ${maps} hasMap`);
+console.log(`seo: ${done.titles.size} titles, ${done.descs.size} descriptions, ${alts} alt texts, ${maps} hasMap, ${mapLinks} map links`);
