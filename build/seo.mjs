@@ -33,7 +33,7 @@ const DESCS = {
   '/about': 'Umaira Syahmi Resources Group Sdn Bhd: Engineering & MRO, electronic repair, Umaira Garage and technical training. HQ Teluk Intan, branch Seri Manjung.',
   '/training': 'Hands-on training in automotive and industrial electronic repair, ECU diagnostics, oscilloscope, CAN bus and PLC. Levels 1-3 and corporate, Teluk Intan.',
   '/tools': 'Free online tools from UG: repair request form, ECU crank and cam simulator, VE airflow calculator, car aircond gas and oil data, Technician Tools Hub.',
-  '/gallery': 'Photos of marine engines, propulsion controls, automation panels, PLCs, test equipment, electronic boards and technical training by Umaira Group, Malaysia.',
+  '/gallery': 'Real photos: marine automation, boiler and engine diagnostics, PLC panels, instrumentation, motor rewinding and electronic repair. Umaira Group, Malaysia.',
   '/contact': 'Request a quotation from Umaira Group: HQ Teluk Intan, branch Seri Manjung, Perak. Office 05 621 4591, technical 019 430 3737, info@umairagroup.com.',
 };
 
