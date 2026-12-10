@@ -98,14 +98,14 @@ for (const file of walk(DIST)) {
     const m = html.match(/<title>([^<]*)<\/title>/);
     if (m) {
       const [h, n] = replaceEverywhere(html, unHtml(m[1]), TITLES[page]);
-      if (n) { html = h; done.titles.add(page); }
+      if (n || unHtml(m[1]) === TITLES[page]) { html = h; done.titles.add(page); }
     }
   }
   if (page && DESCS[page]) {
     const m = html.match(/<meta name="description" content="([^"]*)"/);
     if (m) {
       const [h, n] = replaceEverywhere(html, unHtml(m[1]), DESCS[page]);
-      if (n) { html = h; done.descs.add(page); }
+      if (n || unHtml(m[1]) === DESCS[page]) { html = h; done.descs.add(page); }
     }
   }
 
