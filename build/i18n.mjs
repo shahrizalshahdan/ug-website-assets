@@ -17,7 +17,7 @@ const MS = {
   '/': ['Umaira Group | Kejuruteraan & MRO, Pembaikan & Latihan', 'Umaira Group: kejuruteraan & MRO untuk marin, luar pesisir dan industri, pembaikan elektronik, bengkel automotif dan latihan teknikal di Perak.'],
   '/about': ['Tentang Kami | Umaira Group, Kejuruteraan & MRO Perak', 'Umaira Syahmi Resources Group Sdn Bhd: kejuruteraan & MRO, pembaikan elektronik, Umaira Garage dan latihan teknikal. HQ Teluk Intan, cawangan Seri Manjung.'],
   '/automotive': ['Bengkel Kereta Teluk Intan & Seri Manjung | Umaira Group', 'Umaira Garage, Teluk Intan & Seri Manjung: servis dan baiki kereta, diagnostik elektrik, aircond, servis hibrid dan EV. Tempah melalui WhatsApp.'],
-  '/contact': ['Hubungi Kami & Mohon Sebut Harga | Umaira Group, Perak', 'Mohon sebut harga daripada Umaira Group: HQ Teluk Intan, cawangan Seri Manjung, Perak. Pejabat 05 621 4591, teknikal 019 430 3737, info@umairagroup.com.'],
+  '/contact': ['Hubungi Kami & Mohon Sebut Harga | Umaira Group, Perak', 'Mohon sebut harga daripada Umaira Group: HQ Teluk Intan, cawangan Seri Manjung, Perak. Telefon & WhatsApp 019 503 0744, info@umairagroup.com.'],
   '/electronic-repair': ['Baiki ECU, PCB, PLC & VFD Malaysia | Umaira Group', 'Pembaikan tahap komponen ECU dan TCM kereta, modul marin, PCB industri, PLC, HMI, VFD, AVR dan bekalan kuasa. Hantar papan anda secara dalam talian.'],
   '/gallery': ['Galeri Foto | Umaira Group', 'Foto sebenar: automasi marin, diagnostik boiler dan enjin, panel PLC, instrumentasi, rewinding motor dan pembaikan elektronik. Umaira Group, Malaysia.'],
   '/projects': ['Projek & Kajian Kes | Umaira Group', 'Kerja kejuruteraan, penyelenggaraan dan pembaikan terkini oleh Umaira Group untuk pelanggan marin, industri dan automotif di Malaysia.'],

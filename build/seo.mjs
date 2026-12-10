@@ -38,7 +38,7 @@ const DESCS = {
   '/training': 'Hands-on training in automotive and industrial electronic repair, ECU diagnostics, oscilloscope, CAN bus and PLC. Levels 1-3 and corporate, Teluk Intan.',
   '/tools': 'Free online tools from UG: repair request form, ECU crank and cam simulator, VE airflow calculator, car aircond gas and oil data, Technician Tools Hub.',
   '/gallery': 'Real photos: marine automation, boiler and engine diagnostics, PLC panels, instrumentation, motor rewinding and electronic repair. Umaira Group, Malaysia.',
-  '/contact': 'Request a quotation from Umaira Group: HQ Teluk Intan, branch Seri Manjung, Perak. Office 05 621 4591, technical 019 430 3737, info@umairagroup.com.',
+  '/contact': 'Request a quotation from Umaira Group: HQ Teluk Intan, branch Seri Manjung, Perak. Phone & WhatsApp 019 503 0744, info@umairagroup.com.',
 };
 
 // image src -> alt text, applied only where alt=""

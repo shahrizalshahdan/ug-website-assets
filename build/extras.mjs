@@ -3,6 +3,7 @@
 // - removes menu/footer links to unfinished noindex pages (/knowledge, /equipment, /company-profile);
 //   the pages themselves stay online
 // - LocalBusiness nodes: real photo instead of the generic share image
+// - one phone number site-wide (PHONE), share image og-image-v2.png with that number
 // Content uses only facts already on the site. Run by gallery-loader.mjs (pinned commit + SHA-1 check).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,8 +23,8 @@ const WHERE = {
 };
 const QUOTEQ = {
   q: ['How do I request a quotation?', 'Bagaimana hendak memohon sebut harga?'],
-  a: ['Use the quotation form on the Contact page, email info@umairagroup.com or WhatsApp 019 430 3737 with the equipment details, nameplate photo and fault description.',
-    'Gunakan borang sebut harga di halaman Hubungi Kami, emel info@umairagroup.com atau WhatsApp 019 430 3737 dengan butiran peralatan, gambar nameplate dan penerangan kerosakan.'],
+  a: ['Use the quotation form on the Contact page, email info@umairagroup.com or WhatsApp 019 503 0744 with the equipment details, nameplate photo and fault description.',
+    'Gunakan borang sebut harga di halaman Hubungi Kami, emel info@umairagroup.com atau WhatsApp 019 503 0744 dengan butiran peralatan, gambar nameplate dan penerangan kerosakan.'],
 };
 
 const SERVICES = {
@@ -100,6 +101,30 @@ const SERVICES = {
 };
 
 const HIDE = ['/knowledge', '/equipment', '/company-profile'];
+
+// One phone number for everything (calls, WhatsApp, structured data) — Rizal, 2026-12-10
+const PHONE = { display: '019 503 0744', tel: '+60195030744', wa: '60195030744', ld: '+60-19-503-0744' };
+const PHONE_BLOCKS = [
+  // footer: "Office" + "Technical" lines become one line
+  ['<li><span class="en">Office</span><span class="bm" lang="ms">Pejabat</span>: <a href="tel:+6056214591">05 621 4591</a></li><li><span class="en">Technical</span><span class="bm" lang="ms">Teknikal</span>: <a href="tel:+60194303737">019 430 3737</a>',
+    `<li><span class="en">Phone &amp; WhatsApp</span><span class="bm" lang="ms">Telefon &amp; WhatsApp</span>: <a href="tel:${PHONE.tel}">${PHONE.display}</a>`],
+  // contact cards: drop the separate office line under the main number
+  ['<p><span class="en">Office</span><span class="bm" lang="ms">Pejabat</span>: <a href="tel:+6056214591">05 621 4591</a><br>', '<p>'],
+  // "Office 05 621 4591" call buttons
+  ['<span class="en">Office</span><span class="bm" lang="ms">Pejabat</span> 05 621 4591', `<span class="en">Call</span><span class="bm" lang="ms">Telefon</span> ${PHONE.display}`],
+];
+const PHONE_SWAPS = [
+  ['tel:+6056214591', `tel:${PHONE.tel}`], ['tel:+60194303737', `tel:${PHONE.tel}`],
+  ['wa.me/60194303737', `wa.me/${PHONE.wa}`],
+  ['+60-5-621-4591', PHONE.ld], ['+60-19-430-3737', PHONE.ld],
+  ['05 621 4591', PHONE.display], ['019 430 3737', PHONE.display],
+];
+const OLD_PHONE = /621[ -]?4591|430[ -]?3737|4303737/;
+
+// share image with the new number (new file name so social sites fetch it again)
+const OG_SRC = path.resolve('og-image-v2.png');
+if (!fs.existsSync(OG_SRC)) throw new Error('extras: og-image-v2.png missing');
+fs.copyFileSync(OG_SRC, path.join(DIST, 'og-image-v2.png'));
 const BIZ_IMG = `${ORIGIN}/img/gallery/ug-engineering-team-inspecting-control-cabinet.webp`;
 
 function walk(dir) {
@@ -141,12 +166,18 @@ for (const file of walk(DIST)) {
     done.add(page);
   }
 
+  // phone numbers + share image
+  for (const [a, b] of PHONE_BLOCKS) html = html.split(a).join(b);
+  for (const [a, b] of PHONE_SWAPS) html = html.split(a).join(b);
+  if (OLD_PHONE.test(html)) throw new Error(`extras: old phone number left on ${page || file}`);
+  html = html.split(`${ORIGIN}/og-image.png`).join(`${ORIGIN}/og-image-v2.png`);
+
   // LocalBusiness image
   html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, a, body, c) => {
     let data; try { data = JSON.parse(body); } catch { return all; }
     const nodes = data['@graph'] || [data];
     let ch = false;
-    for (const n of nodes) if (n && n['@type'] === 'LocalBusiness' && n.image === `${ORIGIN}/og-image.png`) { n.image = BIZ_IMG; ch = true; }
+    for (const n of nodes) if (n && n['@type'] === 'LocalBusiness' && (n.image === `${ORIGIN}/og-image.png` || n.image === `${ORIGIN}/og-image-v2.png`)) { n.image = BIZ_IMG; ch = true; }
     return ch ? a + JSON.stringify(data).replace(/</g, '\\u003c') + c : all;
   });
 
