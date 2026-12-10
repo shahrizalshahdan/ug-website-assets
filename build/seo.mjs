@@ -48,7 +48,7 @@ const ALTS = {
 };
 
 // visible map links: search URL -> Google Business Profile
-const MAPLINKS = { 'https://www.google.com/maps/search/?api=1&query=13A+Lorong+Sejati+Sejati+Waterfront+36000+Teluk+Intan+Perak': 'https://maps.google.com/?cid=3284600189347158987' };
+const MAPLINKS = { 'https://www.google.com/maps/search/?api=1&query=13A+Lorong+Sejati+Sejati+Waterfront+36000+Teluk+Intan+Perak': 'https://maps.google.com/?cid=3284600189347158987', 'https://www.google.com/maps/search/?api=1&query=Fasa+1C2+32040+Seri+Manjung+Perak': 'https://maps.google.com/?cid=3693958984301823068' };
 
 // LocalBusiness @id -> extra properties
 const LOCAL = {
@@ -58,7 +58,11 @@ const LOCAL = {
     geo: { '@type': 'GeoCoordinates', latitude: 4.0156587, longitude: 101.0437604 },
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:30', closes: '18:00' }],
   },
-  [`${ORIGIN}/#seri-manjung`]: { hasMap: 'https://www.google.com/maps/search/?api=1&query=Fasa+1C2+32040+Seri+Manjung+Perak' },
+  // Google Business Profile shared by Rizal (2026-12-10); its listed hours look wrong (Fri/Sat overnight), so no hours here
+  [`${ORIGIN}/#seri-manjung`]: {
+    hasMap: 'https://maps.google.com/?cid=3693958984301823068',
+    geo: { '@type': 'GeoCoordinates', latitude: 4.1996572, longitude: 100.6692763 },
+  },
 };
 
 for (const [k, v] of Object.entries(TITLES)) if (v.length > 60) throw new Error(`seo: title too long for ${k} (${v.length})`);
