@@ -1,5 +1,5 @@
 // Build step 5 for umairagroup.com: SEO metadata pass over dist/*.html.
-// Run by the website's gallery-loader.mjs after gallery.mjs (pinned commit + SHA-1 check).
+// Run by the website's gallery-loader.mjs after gallery.mjs, pages.mjs and extras.mjs (pinned commit + SHA-1 check).
 // - shortens <title> (<= 60 chars) and meta descriptions (<= 155 chars), incl. og:/twitter: copies and JSON-LD
 // - unifies the brand in titles to "Umaira Group"
 // - gives alt text to images that had alt=""
@@ -17,6 +17,10 @@ const TITLES = {
   '/electronic-repair': 'ECU, PCB, PLC & VFD Repair Malaysia | Umaira Group',
   '/automotive': 'Car Workshop Teluk Intan & Seri Manjung | Umaira Group',
   '/contact': 'Contact & Request a Quotation | Umaira Group, Perak',
+  '/training': 'Technical Training: ECU, CAN Bus & PLC | Umaira Group',
+  '/services/condition-monitoring': 'Vibration & Condition Monitoring Malaysia | Umaira Group',
+  '/services/marine-offshore': 'Marine & Offshore Engineering Malaysia | Umaira Group',
+  '/services/motor-alternator-rewinding': 'Motor & Alternator Rewinding Perak | Umaira Group',
 };
 
 // canonical path -> new meta description (<= 155 chars)

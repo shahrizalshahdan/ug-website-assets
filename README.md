@@ -226,3 +226,11 @@ The website build (`gallery.mjs` in ug-website) downloads these files at a pinne
 ## Gallery build step
 
 `build/gallery.mjs` and `build/gallery.json` are the source of the website's `/gallery` page (post-build step). The website's `gallery-loader.mjs` downloads them from a pinned commit, checks their SHA-1 and runs `gallery.mjs`. Photos are grouped by service (`SERVICES` in `build/gallery.mjs`; every category must be mapped there or the build fails). The same step adds a "Photos from our work" block (up to 6 photos) to each service page and adds those images to the sitemap. To change captions or add photos: add images (+ `-480w`/`-960w` copies) in one commit, then point `COMMIT` and `FILES` in `build/gallery.mjs` at it in a second commit, then update the commit and SHA-1 values in the website's `gallery-loader.mjs` (and the image list in `build/gallery.mjs`).
+
+## Build steps after the gallery (run by the website's `gallery-loader.mjs`, in this order)
+
+1. `build/gallery.mjs` — /gallery page, service-page photo blocks, image sitemap
+2. `build/pages.mjs` + `build/pages.json` — SEO landing pages (equipment repair, marine retrofit, boiler BMS)
+3. `build/extras.mjs` — "How we work" + FAQ on core service pages, removes menu links to unfinished pages, LocalBusiness image
+4. `build/seo.mjs` — title/description limits and fixes
+5. `build/i18n.mjs` — Bahasa Malaysia pages at `/ms/...`: one language per URL, BM titles/descriptions, hreflang, sitemap alternates. A new indexable page needs a BM title/description in its `MS` map or the build fails.
