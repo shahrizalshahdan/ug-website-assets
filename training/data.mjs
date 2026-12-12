@@ -37,7 +37,7 @@ export const COURSES = [
       ['Fault finding with thermal imaging and voltage injection', 'Mengesan kerosakan dengan thermal imaging dan voltage injection'],
       ['Full repair practical on an ECU with a real fault', 'Amali pembaikan penuh pada ECU dengan kerosakan sebenar'],
       ['Comparing a faulty ECU with a working ECU (diode-mode comparison)', 'Membandingkan ECU rosak dengan ECU baik (perbandingan diode mode)'],
-      ['Introduction to ECU programming: firmware, EEPROM and flash (Bosch ME17.9.11)', 'Pengenalan programming ECU: firmware, EEPROM dan flash (Bosch ME17.9.11)'],
+      ['Introduction to ECU programming: firmware, EEPROM and flash', 'Pengenalan programming ECU: firmware, EEPROM dan flash'],
     ],
     // FLAG: target participants inferred from current website wording — confirm.
     target: ['Mechanics, technicians and engineers who want to repair ECUs at component level.', 'Mekanik, juruteknik dan jurutera yang ingin membaiki ECU di peringkat komponen.'],
