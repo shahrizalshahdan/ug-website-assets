@@ -234,3 +234,7 @@ The website build (`gallery.mjs` in ug-website) downloads these files at a pinne
 3. `build/extras.mjs` — "How we work" + FAQ on core service pages, removes menu links to unfinished pages, LocalBusiness image, one phone number site-wide (`PHONE`: 019 503 0744 for calls and WhatsApp) and the share image `build/og-image.png` (served as `/og-image-v2.png`)
 4. `build/seo.mjs` — title/description limits and fixes
 5. `build/i18n.mjs` — Bahasa Malaysia pages at `/ms/...`: one language per URL, BM titles/descriptions, hreflang, sitemap alternates. A new indexable page needs a BM title/description in its `MS` map or the build fails.
+
+## Technical Training 2027 page module
+
+`training/` — source of the /training page (UG Technical Training 2027): page generator `build-training.mjs`, content `data.mjs`, `countries.json`, `training.css`, `training.js`. The website build (`training/fetch-training.mjs` in ug-website) downloads these files at a pinned commit, checks each SHA-1, and runs `build-training.mjs` after the main build. The registration API lives in ug-website as `api/training.mjs`; the Google Apps Script backend is kept in the private repo `ug-training-2027`.
