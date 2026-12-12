@@ -40,7 +40,7 @@ export const COURSES = [
       ['Introduction to ECU programming: firmware, EEPROM and flash', 'Pengenalan programming ECU: firmware, EEPROM dan flash'],
     ],
     // FLAG: target participants inferred from current website wording — confirm.
-    target: ['Mechanics, technicians and engineers who want to repair ECUs at component level.', 'Mekanik, juruteknik dan jurutera yang ingin membaiki ECU di peringkat komponen.'],
+    target: ['Mechanics, technicians and engineers who want to repair ECUs at component level. Participants are recommended to have basic automotive electrical knowledge and CAN Bus diagnostic skills before joining.', 'Mekanik, juruteknik dan jurutera yang ingin membaiki ECU di peringkat komponen. Peserta disyorkan mempunyai asas elektrikal automotif dan kemahiran diagnostik CAN Bus sebelum menyertai kursus ini.'],
   },
   {
     id: 'BET-1D', anchor: 'basic-electrical', days: 1, fee: 500, deposit: 250, gift: 0, pending: true,
