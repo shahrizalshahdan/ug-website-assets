@@ -294,8 +294,7 @@ function doGet(e) {
   }
   return HtmlService.createHtmlOutput(ADMIN_HTML)
     .setTitle('UG Training 2027 — Admin')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DENY);
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
 function catalog_() {
