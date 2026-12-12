@@ -36,7 +36,7 @@ export const COURSES = [
       ['Measurement techniques with multimeter and oscilloscope; checking the MCU clock', 'Teknik pengukuran dengan multimeter dan oscilloscope; menyemak jam MCU'],
       ['Fault finding with thermal imaging and voltage injection', 'Mengesan kerosakan dengan thermal imaging dan voltage injection'],
       ['Full repair practical on an ECU with a real fault', 'Amali pembaikan penuh pada ECU dengan kerosakan sebenar'],
-      ['Comparing a faulty ECU with a working ECU (diode-mode comparison)', 'Membandingkan ECU rosak dengan ECU baik (perbandingan diode mode)'],
+      ['Comparing a faulty ECU with a working ECU', 'Membandingkan ECU rosak dengan ECU baik'],
       ['Introduction to ECU programming: firmware, EEPROM and flash', 'Pengenalan programming ECU: firmware, EEPROM dan flash'],
     ],
     // FLAG: target participants inferred from current website wording — confirm.
